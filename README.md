@@ -1,307 +1,210 @@
-# 🍎 Fruit Detection using YOLOv8
+# 🚀 Live Demo
 
-A real-time object detection system built using **YOLOv8** and **OpenCV** to detect fruits from images, videos, and live webcam streams. The project includes dataset preparation with Roboflow, model training on Google Colab, and deployment-ready inference with object counting and FPS visualization.
+The application is deployed and publicly accessible via Streamlit Cloud.
 
----
+### 🌐 Web Application
 
-## 📌 Features
-
-- ✅ Custom dataset created by merging two datasets in Roboflow
-- ✅ Image preprocessing and data augmentation
-- ✅ Trained using **YOLOv8n** on Google Colab (GPU T4)
-- ✅ Real-time object detection
-- ✅ Live webcam inference
-- ✅ Offline video processing
-- ✅ Automatic video saving
-- ✅ Object counting (select any class)
-- ✅ Real-time FPS display
-- ✅ Clean and deployment-ready Python implementation
+**Live Demo:**  
+https://fruit-detection-yolo-jlqresljrphmcf2iizitxw.streamlit.app/
 
 ---
 
-# Demo
+# 🚀 Deployment
 
-## Live Camera
+The project is deployed using **Streamlit Community Cloud**, allowing users to access the application directly from their browser without installing any dependencies.
 
-- Real-time object detection
-- Bounding boxes with class names
-- Confidence score visualization
-- FPS monitoring
+### Deployment Platform
+
+- Streamlit Community Cloud
+- Python 3.11
+- Ultralytics YOLOv8
+- OpenCV
+- PyTorch
+
+### Deployment Features
+
+- Browser-based interface
+- No installation required
+- Upload custom images
+- Upload custom videos
+- Real-time webcam detection
+- Download processed results
+- Responsive UI
+- Works on desktop and mobile browsers
+
+---
+
+# 🎯 System Features
+
+The application supports **three inference modes**.
+
+## 🖼️ Image Detection
+
+Users can upload any image and perform object detection.
+
+Features:
+
+- Upload JPG, JPEG, or PNG images
+- Automatic object detection
+- Bounding boxes
+- Class labels
+- Confidence scores
+- Object statistics
+- Download annotated image
+
+---
+
+## 🎬 Video Detection
+
+Users can upload an offline video which is processed frame-by-frame.
+
+Features
+
+- Upload MP4 videos
+- Frame-by-frame inference
+- Progress bar
+- Live processing preview
+- Automatic output video generation
+- Download annotated video
+- Real-time object counting
+- FPS visualization
+
+---
+
+## 📷 Live Camera Detection
+
+Real-time detection is supported through the user's webcam.
+
+Features
+
+- Browser webcam access
+- Real-time inference
+- Bounding boxes
+- Confidence scores
+- Live FPS
 - Object counting
+- Smooth streaming using WebRTC
 
-> **Demo GIF**
-
-```
-assets/demo_camera.gif
-```
+> **Note:** Webcam streaming is implemented using **streamlit-webrtc**, which enables browser-based camera access for deployed applications. This replaces `cv2.VideoCapture(0)` used in local desktop scripts and is the recommended approach for cloud deployment.
 
 ---
 
-## Video Detection
+# 📊 Object Counting (Bonus Feature)
 
-The application supports processing offline videos frame-by-frame and automatically saves the annotated output video.
+The system includes an optional object counting feature.
+
+Users can select any class from the trained dataset, and the application will automatically count detected instances.
+
+Example
 
 ```
-Input Video
-      ↓
-YOLOv8 Detection
-      ↓
-Bounding Boxes
-      ↓
-Object Counter
-      ↓
-FPS
-      ↓
-Saved Output Video
+Kiwi Count : 12
 ```
+
+Supported in:
+
+- Image Mode
+- Video Mode
+- Live Camera Mode
 
 ---
 
-# Model
+# ⚡ Performance Information
 
-| Property | Value |
-|----------|---------|
-| Model | YOLOv8n |
-| Framework | Ultralytics |
-| Image Size | 640×640 |
-| Epochs | 50 |
-| Device | Google Colab (GPU T4) |
+The application displays runtime statistics including:
 
----
-
-# Dataset
-
-The custom dataset was created using **Roboflow** by merging two object detection datasets.
-
-### Preprocessing
-
-- Resize → **640 × 640**
-
-### Data Augmentation
-
-- Blur
-- Rotation
-
-### Export Format
-
-- YOLOv8 PyTorch
-
-🔗 **Dataset Link**
-```
-https://app.roboflow.com/youssef-ebrahim/merged-zripg/1
-```
+- FPS (Frames Per Second)
+- Inference Time
+- Detection Confidence
+- Total Objects Detected
+- Selected Object Count
 
 ---
 
-# Training Results
+# 🖥️ User Interface
 
-| Metric | Score |
-|---------|---------|
-| Classes | 17 |
-| Training Images | 14,799 |
-| Validation Images | 615 |
-| Test Images | 511 |
-| Precision | **80.67%** |
-| Recall | **81.11%** |
-| mAP@50 | **83.39%** |
-| mAP@50-95 | **57.32%** |
+The application provides a modern interactive interface with:
+
+- Responsive layout
+- Sidebar configuration panel
+- Confidence threshold slider
+- Mode selector
+- Detection summary cards
+- Sample image gallery
+- Download buttons
+- Progress indicators
+- Processing status messages
+
+---
+
+# 🍎 Sample Images
+
+The application includes four built-in sample images for quick testing without uploading files.
+
+Available samples include:
+
+- 🍎 Apple
+- 🥝 Kiwi
+- 🍊 Orange
+- 🍉 Watermelon
+
+Users can simply click a sample image to test the model instantly.
+
+---
+
+# 📸 Screenshots
+
+## Home Page
+
+> <img width="3825" height="1850" alt="home" src="https://github.com/user-attachments/assets/88ece32c-f78b-43d4-a748-1814f19c47df" />
+
+
+---
+
+## Detection Results
+
+> <img width="3815" height="1787" alt="detected" src="https://github.com/user-attachments/assets/b127e46e-ce74-46ad-b3ab-db74433a105f" />
+
 
 ---
 
 ## Training Metrics
 
-Add screenshots from:
+> Add:
 
-```
-results.png
-```
-
----
-
-## Confusion Matrix
-
-```
-confusion_matrix.png
-```
+- results.png
+- confusion_matrix.png
+- BoxPR_curve.png
+- labels.jpg
 
 ---
 
-## Precision-Recall Curve
-
-```
-BoxPR_curve.png
-```
-
----
-
-## Dataset Visualization
-
-```
-labels.jpg
-```
-
----
-
-# Project Structure
-
-```text
-FruitDetection/
-│
-├── assets/
-│   ├── demo.gif
-│   ├── training_results.png
-│   ├── confusion_matrix.png
-│   └── labels.jpg
-│
-├── input/
-│   └── sample.mp4
-│
-├── output/
-│   └── output.mp4
-│
-├── best.pt
-├── main.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-# Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/FruitDetection.git
-
-cd FruitDetection
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# Usage
-
-## Webcam Detection
-
-```bash
-python main.py --mode camera --count Kiwi
-```
-
----
-
-## Video Detection
-
-```bash
-python main.py \
---mode video \
---source input/sample.mp4 \
---count Kiwi
-```
-
-The processed video will be saved automatically to:
-
-```
-output/output.mp4
-```
-
----
-
-# Object Counting
-
-The application supports counting any object class in real time.
-
-Example
-
-```
-Kiwi Count : 5
-```
-
----
-
-# Performance
-
-The system displays:
-
-- Bounding Boxes
-- Confidence Scores
-- Object Count
-- FPS
-
-Example
-
-```
-FPS : 28.7
-
-Kiwi : 5
-```
-
----
-
-# Technologies Used
+# 📦 Technologies Used
 
 - Python
+- Streamlit
+- streamlit-webrtc
 - OpenCV
 - Ultralytics YOLOv8
 - PyTorch
+- NumPy
 - Roboflow
-- Google Colab
 
 ---
 
-# Future Improvements
+# 💡 Future Improvements
 
-- YOLOv11 Support
-- Multi-object Tracking (ByteTrack)
-- Streamlit Web Application
-- TensorRT Optimization
-- ONNX Export
-- Docker Deployment
+- YOLOv11 support
+- Multi-object tracking (ByteTrack)
+- Docker deployment
+- ONNX export
+- TensorRT optimization
+- REST API integration
+- Batch image processing
 
----
+# 🍎 Fruit Detection using YOLOv8
 
-# Requirements
-
-- Python 3.10+
-- OpenCV
-- Ultralytics
-- PyTorch
-
-Install all dependencies using:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# Results
-
-The trained model achieved strong detection performance while maintaining real-time inference speed suitable for deployment on videos and live camera streams.
-
-- **Precision:** 80.67%
-- **Recall:** 81.11%
-- **mAP@50:** 83.39%
-- **mAP@50-95:** 57.32%
-
----
-
-# Acknowledgements
-
-- Ultralytics YOLO
-- Roboflow
-- OpenCV
-- Google Colab
-
----
-
-## Author
-
-**Youssef Ebrahim**
-
-Artificial Intelligence & Data Science Student
+[![Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit-red?logo=streamlit)](https://fruit-detection-yolo-jlqresljrphmcf2iizitxw.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)]()
+[![YOLOv8](https://img.shields.io/badge/YOLO-v8-green)]()
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)]()
