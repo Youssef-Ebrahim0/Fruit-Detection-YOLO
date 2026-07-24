@@ -87,13 +87,8 @@ The custom dataset was created using **Roboflow** by merging two object detectio
 - YOLOv8 PyTorch
 
 🔗 **Dataset Link**
-
-> Add your Roboflow dataset URL here
-
-Example:
-
 ```
-https://universe.roboflow.com/your-workspace/your-project
+https://app.roboflow.com/youssef-ebrahim/merged-zripg/1
 ```
 
 ---
